@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>FirstClub Membership Flowchart</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({ startOnLoad:true });</script>
+  <style>body{font-family: Arial, Helvetica, sans-serif; padding:20px;}</style>
+</head>
+<body>
+<h1>FirstClub Membership Flowchart</h1>
+<div class="mermaid">
+flowchart TD
+  A[User selects plan] --> B[Payment & Subscription Created]
+  B --> C[Membership record saved]
+  C --> D[Track orders & values (last 3 months)]
+  D --> E{Evaluate tier criteria}
+  E -->|Meets Platinum| F[Assign PLATINUM]
+  E -->|Meets Gold| G[Assign GOLD]
+  E -->|Meets Silver| H[Assign SILVER]
+  E -->|None| I[Assign NONE]
+  F --> J[Apply benefits at checkout]
+  G --> J
+  H --> J
+  I --> J
+  J --> K[User can upgrade/downgrade/cancel]
+  K --> C
+</div>
+
+<p>Open <a href="/flowchart.html">this page</a> when app is running: <code>http://localhost:8080/flowchart.html</code></p>
+</body>
+</html>

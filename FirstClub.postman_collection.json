@@ -1,0 +1,181 @@
+{
+  "info": {
+    "name": "FirstClub Membership API",
+    "_postman_id": "firstclub-collection-001",
+    "description": "Postman collection for FirstClub membership demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Plans",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/plans",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "plans"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Tiers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/tiers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "tiers"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get User Active Membership",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/users/1/membership",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "users",
+            "1",
+            "membership"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Subscribe User to Plan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"planId\\\": 1\\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/users/1/membership/subscribe",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "users",
+            "1",
+            "membership",
+            "subscribe"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Change User Plan",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"planId\\\": 2\\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/users/1/membership/change",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "users",
+            "1",
+            "membership",
+            "change"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cancel Membership",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/users/1/membership/cancel",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "users",
+            "1",
+            "membership",
+            "cancel"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Order (triggers tier eval)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"userId\\\": \\\"1\\\",\\n  \\\"date\\\": \\\"2025-08-01\\\",\\n  \\\"totalValue\\\": \\\"12000.0\\\"\\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "orders"
+          ]
+        }
+      }
+    }
+  ]
+}

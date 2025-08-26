@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: firstclub
+      POSTGRES_USER: firstclub_user
+      POSTGRES_PASSWORD: firstclub_pass
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+  app:
+    build: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/firstclub
+      SPRING_DATASOURCE_USERNAME: firstclub_user
+      SPRING_DATASOURCE_PASSWORD: firstclub_pass
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_SQL_INIT_MODE: always
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+volumes:
+  db_data:
